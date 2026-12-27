@@ -1,0 +1,6 @@
+variant_id,label,mean_normalized_hpwl,worst_normalized_hpwl,mean_rank,times_best,circuits
+linear,Linear,1.2787001255972867,1.2886182276354472,5.0,0,5
+exp_0.99,Exp. $\alpha$=0.99,1.0,1.0,1.0,5,5
+exp_0.90,Exp. $\alpha$=0.90,1.0494185419702557,1.0564468710625787,2.0,0,5
+exp_0.70,Exp. $\alpha$=0.70,1.116933702972306,1.126092282564312,4.0,0,5
+greedy,Greedy (T=0),1.0586526560290743,1.0645775623268696,3.0,0,5

@@ -1,0 +1,27 @@
+{
+  "experiment": "exp2_initial_temp",
+  "started_at": "2026-11-21T15-55-08",
+  "saplace_version": "0.1.0",
+  "python": "3.11.2 (tags/v3.11.2:878ead1, Feb  7 2023, 16:38:35) [MSC v.1934 64 bit (AMD64)]",
+  "implementation": "CPython",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "machine": "AMD64",
+  "cpu_count": 14,
+  "status": "complete",
+  "jobs": 14,
+  "timing_mode": "shared",
+  "runs_per_variant": 20,
+  "circuit_seeds": null,
+  "netlists": {
+    "bdef56ad4ce7": {
+      "name": "syn_c100_n150_s42",
+      "num_cells": 100,
+      "num_nets": 150,
+      "density": 1.5,
+      "avg_net_degree": 2.74
+    }
+  },
+  "finished_at": "2026-11-21T15-55-26",
+  "session_wall_time_sec": 18.37134359998163
+}

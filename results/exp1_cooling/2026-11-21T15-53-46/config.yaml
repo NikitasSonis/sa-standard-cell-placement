@@ -1,0 +1,57 @@
+name: exp1_cooling
+description: Cooling schedules on a fixed medium circuit (100 cells, 150 nets)
+runs: 20
+base_seed: 1001
+timing_mode: shared
+save_placements: true
+analysis:
+  transition_threshold: 0.1
+  exploration_progress: 0.1
+  plots:
+  - convergence
+  - convergence_T
+  - acceptance
+  - quality_runtime
+  - pareto
+  - placement
+defaults:
+  netlist:
+    num_cells: 100
+    num_nets: 150
+    min_degree: 2
+    max_degree: 5
+    degree_p: 0.5
+    seed: 42
+  grid:
+    utilization: 0.8
+  anneal:
+    T0: 1000
+    T_min: 0.01
+    moves_per_cell: 10
+    frozen_patience: null
+variants:
+- id: linear
+  label: Linear
+  schedule:
+    kind: linear
+    match_alpha: 0.99
+- id: exp_0.99
+  label: Exp. $\alpha$=0.99
+  schedule:
+    kind: exponential
+    alpha: 0.99
+- id: exp_0.90
+  label: Exp. $\alpha$=0.90
+  schedule:
+    kind: exponential
+    alpha: 0.9
+- id: exp_0.70
+  label: Exp. $\alpha$=0.70
+  schedule:
+    kind: exponential
+    alpha: 0.7
+- id: greedy
+  label: Greedy (T=0)
+  schedule:
+    kind: quench
+    match_alpha: 0.99

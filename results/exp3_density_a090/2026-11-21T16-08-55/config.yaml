@@ -1,0 +1,47 @@
+name: exp3_density_a090
+description: Sparse vs. dense netlists at a fixed size of 100 cells, exponential alpha
+  = 0.90
+runs: 20
+base_seed: 3004
+timing_mode: exclusive
+save_placements: true
+analysis:
+  transition_threshold: 0.1
+  exploration_progress: 0.1
+  plots:
+  - density
+  - convergence
+  - convergence_T
+  - acceptance
+  - placement
+defaults:
+  netlist:
+    num_cells: 100
+    min_degree: 2
+    max_degree: 5
+    degree_p: 0.5
+    seed: 42
+  grid:
+    utilization: 0.8
+  anneal:
+    T0: auto
+    target_acceptance: 0.9
+    T_min: 0.01
+    moves_per_cell: 10
+    frozen_patience: null
+  schedule:
+    kind: exponential
+    alpha: 0.9
+variants:
+- id: sparse_50
+  label: Sparse (50 nets)
+  netlist:
+    num_nets: 50
+- id: medium_150
+  label: Medium (150 nets)
+  netlist:
+    num_nets: 150
+- id: dense_500
+  label: Dense (500 nets)
+  netlist:
+    num_nets: 500

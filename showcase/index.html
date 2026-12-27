@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Simulated Annealing Placement - Live Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">
+    <span class="logo"></span>
+    <span class="brand-title">Simulated Annealing Placement</span>
+    <span class="brand-sub">Live Demo</span>
+  </div>
+  <nav id="tabs">
+    <button data-tab="intro" class="tab"><kbd>0</kbd>Intro</button>
+    <button data-tab="anneal" class="tab"><kbd>1</kbd>Anneal</button>
+    <button data-tab="race" class="tab"><kbd>2</kbd>Schedule Race</button>
+    <button data-tab="hidden" class="tab"><kbd>3</kbd>Hidden Picture</button>
+    <button data-tab="play" class="tab"><kbd>4</kbd>Playground</button>
+  </nav>
+  <div class="author"><span id="author"></span><span id="course"></span></div>
+</header>
+
+<main>
+  <!-- 0 INTRO -->
+  <section id="tab-intro" class="tab-page">
+    <div id="intro-chip" class="chip-host intro-chip"></div>
+    <div class="intro-overlay">
+      <div class="intro-kicker">Standard cell placement · simulated annealing · empirical study</div>
+      <h1 id="intro-title"></h1>
+      <div class="intro-numbers">
+        <div><b>1200</b><span>annealing runs</span></div>
+        <div><b>6</b><span>experiments</span></div>
+        <div><b>4</b><span>research questions</span></div>
+      </div>
+      <div class="intro-live">
+        <div><span class="lbl">HPWL</span><b id="intro-hpwl">-</b></div>
+        <div><span class="lbl">Temperature</span><b id="intro-T">-</b></div>
+        <div><span class="lbl">Circuit</span><b>500 cells · 750 nets</b></div>
+      </div>
+      <div class="intro-hint">press <kbd>1</kbd> to start</div>
+    </div>
+  </section>
+
+  <!-- 1 ANNEAL -->
+  <section id="tab-anneal" class="tab-page">
+    <div class="stage">
+      <div class="stage-head">
+        <div>
+          <div class="eyebrow" id="an-eyebrow"></div>
+          <div class="stage-title" id="an-title"></div>
+        </div>
+        <div class="seg" id="an-colormode">
+          <button data-mode="stress" class="on">Wire length</button>
+          <button data-mode="planted" id="an-planted-btn">Hidden layout</button>
+        </div>
+      </div>
+      <div id="an-chip" class="chip-host"></div>
+      <div class="legend">
+        <span class="legend-bar"></span><span>short wire</span><span class="legend-sep"></span><span>long wire</span>
+        <span class="legend-note">cell colour = mean wire length of its nets · recorded median run</span>
+      </div>
+    </div>
+    <aside class="panel">
+      <label class="field">Circuit / run
+        <select id="an-select"></select>
+      </label>
+      <div class="phase" id="an-phase">EXPLORATION</div>
+      <div class="bigstats">
+        <div class="stat">
+          <span class="lbl">HPWL</span>
+          <b id="an-hpwl">-</b>
+          <span class="sub" id="an-hpwl-sub"></span>
+        </div>
+        <div class="stat">
+          <span class="lbl">Temperature T</span>
+          <b id="an-T">-</b>
+          <div class="thermo"><div class="thermo-fill" id="an-thermo"></div><div class="thermo-star" id="an-thermo-star"></div></div>
+        </div>
+        <div class="stat">
+          <span class="lbl">Uphill accepted</span>
+          <b id="an-acc">-</b>
+          <span class="sub">10 % = transition T*</span>
+        </div>
+        <div class="stat">
+          <span class="lbl">Moves</span>
+          <b id="an-moves">-</b>
+          <span class="sub" id="an-moves-sub"></span>
+        </div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title" id="an-chart-title">HPWL and uphill acceptance vs. temperature</div>
+        <canvas id="an-chart"></canvas>
+      </div>
+      <div class="paperline" id="an-paper"></div>
+    </aside>
+    <div class="transport" id="an-transport"></div>
+    <div class="toast" id="an-toast"></div>
+  </section>
+
+  <!-- 2 RACE -->
+  <section id="tab-race" class="tab-page">
+    <div class="race-head">
+      <div>
+        <div class="eyebrow">Exp. 1 · same 100-cell circuit · median run of each schedule</div>
+        <div class="stage-title">Five cooling schedules - linear and greedy get <em>exactly</em> the move budget of α = 0.99</div>
+      </div>
+      <div class="seg" id="race-axis">
+        <button data-axis="lin" class="on">Moves: linear</button>
+        <button data-axis="log">Moves: log</button>
+      </div>
+    </div>
+    <div class="race-grid" id="race-grid"></div>
+    <div class="race-bottom">
+      <div class="chart-box grow">
+        <div class="chart-title">HPWL vs. moves performed (share of the equal move budget, 1.146 M moves)</div>
+        <canvas id="race-chart"></canvas>
+      </div>
+      <div class="leaderboard" id="race-board"></div>
+    </div>
+    <div class="transport" id="race-transport"></div>
+  </section>
+
+  <!-- 3 HIDDEN PICTURE -->
+  <section id="tab-hidden" class="tab-page">
+    <div class="hidden-head">
+      <div>
+        <div class="eyebrow">Exp. 4 · structured circuit with a hidden good layout · same start for both</div>
+        <div class="stage-title">Colour = where a cell belongs in the hidden layout. Can SA find the picture?</div>
+      </div>
+      <div class="seg" id="hid-n"></div>
+    </div>
+    <div class="hidden-grid">
+      <div class="duel" id="hid-slow">
+        <div class="duel-head"><span class="swatch s-slow"></span><b>Slow cooling α = 0.99</b><span class="duel-ratio" id="hid-slow-ratio"></span></div>
+        <div class="chip-host" id="hid-slow-chip"></div>
+        <div class="duel-foot" id="hid-slow-foot"></div>
+      </div>
+      <div class="duel" id="hid-fast">
+        <div class="duel-head"><span class="swatch s-fast"></span><b>Fast cooling α = 0.90</b><span class="duel-ratio" id="hid-fast-ratio"></span></div>
+        <div class="chip-host" id="hid-fast-chip"></div>
+        <div class="duel-foot" id="hid-fast-foot"></div>
+      </div>
+      <aside class="panel hid-panel">
+        <div class="chart-title">The hidden layout (reference)</div>
+        <div class="chip-host ref-chip" id="hid-ref-chip"></div>
+        <div class="ref-cap" id="hid-ref-cap"></div>
+        <div class="ratio-meter">
+          <div class="chart-title">HPWL / reference (lower is better)</div>
+          <div class="meter"><div class="meter-one"></div><div class="meter-bar s-slow" id="hid-meter-slow"></div></div>
+          <div class="meter"><div class="meter-one"></div><div class="meter-bar s-fast" id="hid-meter-fast"></div></div>
+          <div class="meter-scale"><span>0.6</span><span>1.0 = reference</span><span>1.6</span></div>
+        </div>
+        <div class="hid-T"><span class="lbl">Temperature (both runs synced)</span><b id="hid-T">-</b></div>
+        <div class="paperline" id="hid-paper"></div>
+      </aside>
+    </div>
+    <div class="transport" id="hid-transport"></div>
+  </section>
+
+  <!-- 4 PLAYGROUND -->
+  <section id="tab-play" class="tab-page">
+    <div class="stage">
+      <div class="stage-head">
+        <div>
+          <div class="eyebrow">Live simulation in the browser (same algorithm, re-implemented in JavaScript)</div>
+          <div class="stage-title" id="pl-title">Playground</div>
+        </div>
+        <div class="seg" id="pl-colormode">
+          <button data-mode="stress" class="on">Wire length</button>
+          <button data-mode="planted" id="pl-planted-btn">Hidden layout</button>
+        </div>
+      </div>
+      <div id="pl-chip" class="chip-host"></div>
+      <div class="legend">
+        <span class="legend-bar"></span><span>short wire</span><span class="legend-sep"></span><span>long wire</span>
+        <span class="legend-note">live run - not one of the recorded experiment runs</span>
+      </div>
+    </div>
+    <aside class="panel">
+      <label class="field">Circuit
+        <select id="pl-circuit"></select>
+      </label>
+      <div class="sliders">
+        <label class="slider">Cooling rate α <b id="pl-alpha-v"></b>
+          <input type="range" id="pl-alpha" min="0" max="1000" value="500">
+        </label>
+        <label class="slider">Initial temperature T₀ <b id="pl-T0-v"></b>
+          <input type="range" id="pl-T0" min="0" max="1000" value="750">
+        </label>
+        <label class="slider">Speed <b id="pl-speed-v"></b>
+          <input type="range" id="pl-speed" min="0" max="1000" value="450">
+        </label>
+        <div class="btnrow">
+          <button id="pl-auto" class="btn ghost">T₀ auto (90 %)</button>
+          <label class="check"><input type="checkbox" id="pl-greedy"> Greedy (T = 0)</label>
+        </div>
+        <div class="btnrow">
+          <button id="pl-run" class="btn primary">▶ Run</button>
+          <button id="pl-reset" class="btn ghost">New random start</button>
+        </div>
+      </div>
+      <div class="bigstats small">
+        <div class="stat"><span class="lbl">HPWL</span><b id="pl-hpwl">-</b><span class="sub" id="pl-hpwl-sub"></span></div>
+        <div class="stat"><span class="lbl">T</span><b id="pl-T">-</b><span class="sub" id="pl-acc"></span></div>
+        <div class="stat"><span class="lbl">Moves</span><b id="pl-moves">-</b><span class="sub" id="pl-steps"></span></div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">HPWL vs. temperature - current run and previous runs</div>
+        <canvas id="pl-chart"></canvas>
+      </div>
+      <div class="pl-log" id="pl-log"></div>
+    </aside>
+  </section>
+</main>
+
+<footer id="keys">
+  <span><kbd>0</kbd>-<kbd>4</kbd> tabs</span>
+  <span><kbd>Space</kbd> play / pause</span>
+  <span><kbd>←</kbd><kbd>→</kbd> scrub</span>
+  <span><kbd>R</kbd> restart</span>
+  <span><kbd>C</kbd> colour mode</span>
+  <span><kbd>F</kbd> fullscreen</span>
+</footer>
+
+<script src="data.js"></script>
+<script src="js/core.js"></script>
+<script src="js/sa.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

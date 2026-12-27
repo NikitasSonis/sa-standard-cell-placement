@@ -1,0 +1,37 @@
+# Experiment 1b - Generalization of the cooling-schedule ranking (RQ3)
+# Same variants as Exp. 1, but on 5 independent random circuits of the same size and density.
+# Answers: is the winner of Exp. 1 a property of the schedule or of the one circuit used there?
+name: exp1b_generalization
+description: Exp. 1 schedules on 5 independent random circuits (100 cells, 150 nets each)
+runs: 20                   # per circuit -> 100 runs per variant
+circuit_seeds: [101, 102, 103, 104, 105]
+base_seed: 1011
+timing_mode: shared
+save_placements: false
+
+analysis:
+  transition_threshold: 0.1
+  exploration_progress: 0.1
+  plots: [generalization, quality_runtime]
+
+defaults:
+  netlist: {num_cells: 100, num_nets: 150, min_degree: 2, max_degree: 5, degree_p: 0.5}
+  grid:    {utilization: 0.8}
+  anneal:  {T0: 1000, T_min: 0.01, moves_per_cell: 10, frozen_patience: null}
+
+variants:
+  - id: linear
+    label: Linear
+    schedule: {kind: linear, match_alpha: 0.99}
+  - id: exp_0.99
+    label: "Exp. $\\alpha$=0.99"
+    schedule: {kind: exponential, alpha: 0.99}
+  - id: exp_0.90
+    label: "Exp. $\\alpha$=0.90"
+    schedule: {kind: exponential, alpha: 0.90}
+  - id: exp_0.70
+    label: "Exp. $\\alpha$=0.70"
+    schedule: {kind: exponential, alpha: 0.70}
+  - id: greedy
+    label: Greedy (T=0)
+    schedule: {kind: quench, match_alpha: 0.99}

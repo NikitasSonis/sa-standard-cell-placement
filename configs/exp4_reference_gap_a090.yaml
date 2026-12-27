@@ -1,0 +1,32 @@
+# Experiment 4 - Distance to a known good placement (RQ1 quality side, RQ3)
+# Structured circuits (locality = 1.0): nets are grown around cells of a hidden planted layout,
+# whose HPWL is logged as reference_hpwl. reference_ratio = final / reference is scale-free, so
+# quality can be compared across sizes (raw HPWL cannot).
+# Schedule: alpha = 0.90 - medium cooling, Exp. 1 runner-up: cheap.
+# Paired with exp4_reference_gap_a099.yaml: same circuits, same base_seed
+# (identical initial placements), only alpha differs -> paired comparison (RQ3 across N / density).
+name: exp4_reference_gap_a090
+description: Final HPWL relative to a planted reference layout on structured circuits of growing size, exponential alpha = 0.90
+runs: 20
+base_seed: 4004
+timing_mode: shared
+save_placements: true
+
+analysis:
+  transition_threshold: 0.1
+  exploration_progress: 0.1
+  plots: [reference_gap, quality_runtime, placement]
+
+defaults:
+  netlist:  {min_degree: 2, max_degree: 5, degree_p: 0.5, locality: 1.0, seed: 42}
+  grid:     {utilization: 0.8}
+  anneal:   {T0: auto, target_acceptance: 0.9, T_min: 0.01, moves_per_cell: 10,
+             frozen_patience: null}
+  schedule: {kind: exponential, alpha: 0.90}
+
+variants:
+  - {id: n25,  label: "N=25",  netlist: {num_cells: 25,  num_nets: 38}}
+  - {id: n50,  label: "N=50",  netlist: {num_cells: 50,  num_nets: 75}}
+  - {id: n100, label: "N=100", netlist: {num_cells: 100, num_nets: 150}}
+  - {id: n250, label: "N=250", netlist: {num_cells: 250, num_nets: 375}}
+  - {id: n500, label: "N=500", netlist: {num_cells: 500, num_nets: 750}}

@@ -1,0 +1,55 @@
+{
+  "experiment": "exp3_scaling_a099",
+  "started_at": "2026-11-21T16-09-47",
+  "saplace_version": "0.1.0",
+  "python": "3.11.2 (tags/v3.11.2:878ead1, Feb  7 2023, 16:38:35) [MSC v.1934 64 bit (AMD64)]",
+  "implementation": "CPython",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "machine": "AMD64",
+  "cpu_count": 14,
+  "status": "complete",
+  "jobs": 1,
+  "timing_mode": "exclusive",
+  "runs_per_variant": 20,
+  "circuit_seeds": null,
+  "netlists": {
+    "061d3998e468": {
+      "name": "syn_c25_n38_s42",
+      "num_cells": 25,
+      "num_nets": 38,
+      "density": 1.52,
+      "avg_net_degree": 2.789473684210526
+    },
+    "0a1643b5653b": {
+      "name": "syn_c50_n75_s42",
+      "num_cells": 50,
+      "num_nets": 75,
+      "density": 1.5,
+      "avg_net_degree": 2.7466666666666666
+    },
+    "bdef56ad4ce7": {
+      "name": "syn_c100_n150_s42",
+      "num_cells": 100,
+      "num_nets": 150,
+      "density": 1.5,
+      "avg_net_degree": 2.74
+    },
+    "e1b35ad84b15": {
+      "name": "syn_c250_n375_s42",
+      "num_cells": 250,
+      "num_nets": 375,
+      "density": 1.5,
+      "avg_net_degree": 2.8106666666666666
+    },
+    "6e5225974c1b": {
+      "name": "syn_c500_n750_s42",
+      "num_cells": 500,
+      "num_nets": 750,
+      "density": 1.5,
+      "avg_net_degree": 2.7546666666666666
+    }
+  },
+  "finished_at": "2026-11-21T16-25-41",
+  "session_wall_time_sec": 953.8973480000277
+}

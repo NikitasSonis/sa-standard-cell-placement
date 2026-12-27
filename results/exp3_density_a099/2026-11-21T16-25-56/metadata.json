@@ -1,0 +1,41 @@
+{
+  "experiment": "exp3_density_a099",
+  "started_at": "2026-11-21T16-25-56",
+  "saplace_version": "0.1.0",
+  "python": "3.11.2 (tags/v3.11.2:878ead1, Feb  7 2023, 16:38:35) [MSC v.1934 64 bit (AMD64)]",
+  "implementation": "CPython",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "machine": "AMD64",
+  "cpu_count": 14,
+  "status": "complete",
+  "jobs": 1,
+  "timing_mode": "exclusive",
+  "runs_per_variant": 20,
+  "circuit_seeds": null,
+  "netlists": {
+    "eba65f537251": {
+      "name": "syn_c100_n50_s42",
+      "num_cells": 100,
+      "num_nets": 50,
+      "density": 0.5,
+      "avg_net_degree": 2.7
+    },
+    "bdef56ad4ce7": {
+      "name": "syn_c100_n150_s42",
+      "num_cells": 100,
+      "num_nets": 150,
+      "density": 1.5,
+      "avg_net_degree": 2.74
+    },
+    "734afe54b41a": {
+      "name": "syn_c100_n500_s42",
+      "num_cells": 100,
+      "num_nets": 500,
+      "density": 5.0,
+      "avg_net_degree": 2.764
+    }
+  },
+  "finished_at": "2026-11-21T16-32-38",
+  "session_wall_time_sec": 401.90884619997814
+}

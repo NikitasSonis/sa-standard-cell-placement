@@ -1,0 +1,33 @@
+# Experiment 2 - Initial Temperature Sensitivity (RQ4, wasted exploration)
+name: exp2_initial_temp
+description: Initial temperature sweep with locked exponential cooling (alpha = 0.95)
+runs: 20
+base_seed: 2002
+timing_mode: shared
+save_placements: true
+
+analysis:
+  transition_threshold: 0.1
+  exploration_progress: 0.1
+  plots: [convergence, convergence_T, wasted_exploration, acceptance, quality_runtime, placement]
+
+defaults:
+  netlist:  {num_cells: 100, num_nets: 150, min_degree: 2, max_degree: 5, degree_p: 0.5, seed: 42}
+  grid:     {utilization: 0.8}
+  anneal:   {T_min: 0.01, moves_per_cell: 10, frozen_patience: null}
+  schedule: {kind: exponential, alpha: 0.95}
+
+variants:
+  - id: T0_10000
+    label: "$T_0$=10000"
+    anneal: {T0: 10000}
+  - id: T0_1000
+    label: "$T_0$=1000"
+    anneal: {T0: 1000}
+  - id: T0_10
+    label: "$T_0$=10"
+    anneal: {T0: 10}
+  - id: T0_auto
+    label: "$T_0$ auto ($\\chi_0$=0.9)"
+    # reference: White's calibration; also checks the auto-T0 used in Experiment 3
+    anneal: {T0: auto, target_acceptance: 0.9}
